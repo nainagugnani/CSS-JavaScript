@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Billing System</title>
+</head>
+<style>
+    *{
+        margin: 0;
+    }
+    .heading{
+        background-color: rgb(150, 24, 24);
+        color: white;
+        padding: 5px;
+    }
+    .container{
+       height: 100vh;
+        background-color: rgb(202, 198, 198);
+        padding: 20px;
+    }
+    .items{
+        display: flex;
+        width: 50vw;
+        justify-content: center;
+        gap: 50px; 
+        padding: 20px;
+    }
+    .bold{
+        font-weight: bold;
+    }
+    .item{
+        border: 1px solid black;
+        border-radius: 5px;
+        padding: 10px;
+        background-color: white;
+    }
+    .btn{
+        background-color: rgb(177, 22, 22);
+        color: white;
+        width: 120px;
+        border-radius: 5px;
+        padding: 6px;
+        border: none;
+        cursor: pointer;
+        margin: 5px;
+    }
+    .footer{
+        background-color: rgb(180, 175, 175);
+        color: rgb(0, 0, 0);
+        margin-top: 50px;
+    }
+</style>
+<body>
+    <center>
+        <div class="heading">
+            <h1>Cafe Billing System</h1>
+        </div>
+    </center>
+    <center>
+    <div class="container">
+        <div class="items">
+            <div class="item">
+                <div>Coffee</div>
+                <div class="bold">Coffee - $50</div>
+                <label>Qty</label>
+                <div>
+                    <input type="number" id="qtyCoffee" placeholder="1" min="0">
+                </div>
+            </div>
+            <div class="item">
+                <div>Burger</div>
+                <div class="bold">Burger - $80</div>
+                <label>Qty</label>
+                <div>
+                    <input type="number" id="qtyBurger" placeholder="1" min="0">
+                </div>
+            </div>
+            <div class="item">
+                <div>Fries</div>
+                <div class="bold">Fries - $40</div>
+                <label>Qty</label>
+                <div>
+                    <input type="number" id="qtyFries" placeholder="1" min="0">
+                </div>
+            </div>
+        </div>
+
+        <p style="font-family: Arial; margin-bottom: 10px;">
+            <b>Discount Code:</b>
+        </p>
+
+        <!-- DISCOUNT INPUT -->
+        <input id="discountCode" type="text" placeholder="Enter Code (CAFE10)">
+        <button class="btn" type="button" onclick="applyDiscount()">Apply Discount</button>
+
+        <div>
+            <button class="btn" type="button" onclick="generateBill()" style="margin-top: 30px;">
+                Generate Bill
+            </button>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <div id="totalAmount"><b>Final Total Amount: $_____</b></div>
+        </div>
+
+        <div class="footer">
+            &copy; Campus Cafe 2025 | ashmitgupta113@gmail.com
+        </div>
+    </div>
+    </center>
+
+<script>
+    let baseTotal = 0;       // total before discount
+    let finalTotal = 0;      // total after discount
+
+    // Calculate base bill
+    function calculateBaseTotal() {
+        const priceCoffee = 50;
+        const priceBurger = 80;
+        const priceFries = 40;
+
+        const qtyCoffee = parseInt(document.getElementById("qtyCoffee").value) || 0;
+        const qtyBurger = parseInt(document.getElementById("qtyBurger").value) || 0;
+        const qtyFries = parseInt(document.getElementById("qtyFries").value) || 0;
+
+        baseTotal =
+            (qtyCoffee * priceCoffee) +
+            (qtyBurger * priceBurger) +
+            (qtyFries * priceFries);
+
+        finalTotal = baseTotal;
+    }
+
+    
+    function applyDiscount() {
+        calculateBaseTotal();
+
+        const code = document.getElementById("discountCode").value.trim().toUpperCase();
+
+        if (code === "CAFE10") {
+            finalTotal = baseTotal * 0.9; 
+            alert("10% Discount Applied!");
+        } else if (code !== "") {
+            alert("Invalid Discount Code!");
+            finalTotal = baseTotal;
+        }
+
+        document.getElementById("totalAmount").innerText =
+            "Final Total Amount: $" + finalTotal.toFixed(2);
+    }
+
+    // Generate final bill
+    function generateBill() {
+        calculateBaseTotal();
+
+        document.getElementById("totalAmount").innerHTML =
+            "<b>Final Total Amount: $" + finalTotal.toFixed(2) + "</b>";
+    }
+</script>
+
+</body>
+</html>
